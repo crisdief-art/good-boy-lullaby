@@ -21,10 +21,10 @@ def agenda(n, total, seed):
             out.append((t, m)); t += 292*SR
         ant = volta[-1]; t += 30*SR
 
-def montar(nn, loops=None, saida="video.mp4"):
+def montar(nn, loops=None, saida="video.mp4", pre="", semente=0):
     v = json.load(open(f"videos/{nn}/video.json")); loops = loops or v["loops"]; total = loops*LACO*SR
-    M = [le(f"videos/{nn}/{i+1}.opus") for i in range(v["musicas"])]; R = chuva_em_laco(); ag = agenda(len(M), total, int(nn))
-    open("lista.txt", "w").write(f"file 'videos/{nn}/intro.mp4'\n"+f"file 'videos/{nn}/loop.mp4'\n"*(loops-1))
+    M = [le(f"videos/{nn}/{i+1}.opus") for i in range(v["musicas"])]; R = chuva_em_laco(); ag = agenda(len(M), total, int(nn)+semente)
+    open("lista.txt", "w").write(f"file 'videos/{nn}/{pre}intro.mp4'\n"+f"file 'videos/{nn}/{pre}loop.mp4'\n"*(loops-1))
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "lista.txt", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-",
         "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", saida], stdin=subprocess.PIPE)
     B = 60*SR
