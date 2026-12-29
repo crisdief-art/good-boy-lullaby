@@ -1,6 +1,7 @@
 """publicar.txt diz o que fazer:
 'NN privado'    = monta videos/NN e envia como PRIVADO (so o dono ve)
 'NN publico ID' = torna publico um video deste canal ja enviado
+'NN publico-quando-pronto ID' = espera o YouTube terminar de processar (ate 5 h) e torna publico
 'ver ID'        = mostra a situacao do video
 TRAVA: para tudo se a chave abrir outro canal."""
 import os, time
@@ -33,6 +34,15 @@ def main():
     o = open("publicar.txt").read().split(); yt, canal = entrar()
     if o[0] == "ver": ver(yt, canal, o[1]); return
     nn, modo = o[:2]
+    if modo == "publico-quando-pronto":
+        for _ in range(100):
+            p = ver(yt, canal, o[2]).get("processingDetails", {}).get("processingStatus")
+            if p in ("failed", "terminated"): raise SystemExit("O YouTube nao conseguiu processar o video. Nada foi publicado.")
+            if p == "succeeded": break
+            time.sleep(180)
+            if _ % 12 == 11: yt, canal = entrar()   # renova a conexao
+        else: raise SystemExit("Ainda processando depois de 5 horas. Nada foi publicado.")
+        modo = "publico"
     if modo == "publico":
         v = ver(yt, canal, o[2]); s = {k: v["status"][k] for k in ("license", "embeddable", "publicStatsViewable", "containsSyntheticMedia") if k in v["status"]}
         s.update(privacyStatus="public", selfDeclaredMadeForKids=False)
