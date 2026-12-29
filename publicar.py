@@ -1,4 +1,5 @@
 """publicar.txt diz o que fazer:
+'NN AAAA-MM-DDTHH:MM' = monta videos/NN, envia e agenda a estreia (hora de Brasilia)
 'NN privado'    = monta videos/NN e envia como PRIVADO (so o dono ve)
 'NN publico ID' = torna publico um video deste canal ja enviado
 'NN publico-quando-pronto ID' = espera o YouTube terminar de processar (ate 5 h) e torna publico
@@ -50,19 +51,28 @@ def main():
         try: playlist(yt, o[2])
         except Exception as x: print("Playlist:", x)
         return
-    if modo != "privado": raise SystemExit("Ordem desconhecida. Nada foi feito.")
+    import datetime as dt, json
+    estreia = None
+    if modo != "privado":
+        try: estreia = dt.datetime.fromisoformat(modo).replace(tzinfo=dt.timezone(dt.timedelta(hours=-3)))
+        except ValueError: raise SystemExit("Ordem desconhecida. Nada foi feito.")
+        if estreia < dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=1): raise SystemExit("Horario de estreia ja passou ou esta perto demais. Nada foi feito.")
+    if json.load(open(f"videos/{nn}/video.json")).get("id"): raise SystemExit("Este video ja foi enviado (tem id). Nada foi feito.")
     if canal["status"].get("longUploadsStatus") != "allowed": raise SystemExit("Canal sem permissao para videos longos.")
     from googleapiclient.http import MediaFileUpload as M
     from montar import montar
     v, n = montar(nn); print("Montado:", n, "musicas,", round(os.path.getsize("video.mp4")/1e9, 2), "GB", flush=True)
     q = yt.videos().insert(part="snippet,status", body={"snippet": {"title": v["titulo"], "description": v["descricao"], "tags": v["tags"], "categoryId": "15", "defaultLanguage": "en"},
-        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}, media_body=M("video.mp4", mimetype="video/mp4", chunksize=64 << 20, resumable=True))
+        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, **({"publishAt": estreia.isoformat()} if estreia else {})}}, media_body=M("video.mp4", mimetype="video/mp4", chunksize=64 << 20, resumable=True))
     r = None
     while r is None: _, r = q.next_chunk(num_retries=8)
     print("ENVIADO:", r["id"], flush=True)
     for t in range(5):
         try: yt.thumbnails().set(videoId=r["id"], media_body=M(f"videos/{nn}/capa.jpg", mimetype="image/jpeg")).execute(); print("Capa ok"); break
         except Exception as x: print("Capa:", x); time.sleep(20*(t+1))
-    ver(yt, canal, r["id"])
+    v2 = ver(yt, canal, r["id"]); print("ESTREIA:", v2["status"].get("publishAt", "sem agendamento"))
+    if estreia:
+        try: playlist(yt, r["id"])
+        except Exception as x: print("Playlist:", x)
 
 if __name__ == "__main__": main()

@@ -1,0 +1,50 @@
+# Guia do Good Boy Lullaby
+
+Canal: @goodboylullaby (YouTube) e @good.boy.lullaby (TikTok, Zernio accountId 6b3366673e98e4a86e93b0e0). Musica calma para cachorros sozinhos em casa. Publico: Estados Unidos, Reino Unido, Canada e Australia. Tudo que e publicado e em ingles.
+
+## Regras do dono (King Bale)
+- Nunca Suno. Musica so no ElevenMusic (plano gratis: 5 downloads por dia, voltam as 21h; o canal The 13th Die usa a mesma conta).
+- Imagem: 1 por video longo, no vidIQ, 12 creditos (sem escolher modelo). Nada de video pago.
+- Realismo alto, nada infantil. Cena animada em Three.js, nunca foto parada.
+- Nunca escrever que foi feito com IA; o selo oficial das plataformas fica ligado. "Made with ElevenMusic" e obrigatorio na descricao.
+- Nada de "No Ads", nem promessa de cura. Nada falso.
+- Ritmo: 1 video longo a cada 48 horas, estreia 8:00 (Brasilia) no YouTube e no TikTok; 1 Short por dia as 11:00 (robo shorts.yml, sozinho).
+
+## O personagem
+Sempre o MESMO golden retriever da cena.jpg (pelo caramelo, focinho escuro). Ao gerar imagem nova, passar em referenceImages:
+https://raw.githubusercontent.com/crisdief-art/good-boy-lullaby/main/cena.jpg
+O radio antigo com mostrador ambar aparece em toda cena: e a marca do canal. Cachorro e radio juntos, no centro, para caber em pe.
+
+## Cenas (usar em ordem; uma vez cada; depois criar novas no mesmo espirito)
+| NN | estreia | cena | titulo do video | capa |
+|---|---|---|---|---|
+| 01 | 29/12/2026 | sala, lareira e chuva | (feito) | HOME ALONE |
+| 02 | 31/12/2026 | quarto aconchegante, cobertor, fogos suaves e distantes atras da cortina | 12 Hours of Calming Music for Dogs During Fireworks 🎆 ... | FIREWORKS? |
+| 03 | 02/01/2027 | varanda americana de manha, sol, folhas mexendo (Dog TV) | 12 Hours of Dog TV & Calming Music for Dogs Home Alone 🐶 ... | DOG TV |
+| 04 | 04/01/2027 | sofa ao lado da janela, luz da tarde, volta ao trabalho | 12 Hours of Music for Dogs While You're at Work ... | AT WORK? |
+| 05 | 06/01/2027 | cabana de madeira, neve la fora, fogao a lenha | ... Snowy Cabin ... | SNOW DAY |
+| 06 | 08/01/2027 | jardim florido, borboletas, sombra de arvore (Dog TV) | ... Dog TV ... Garden | DOG TV |
+| 07 | 10/01/2027 | tempestade na janela, manta, abajur | ... Dogs Afraid of Thunder ⛈️ ... | THUNDER? |
+| 08 | 12/01/2027 | riacho no bosque, agua correndo (Dog TV) | ... Dog TV ... Forest Stream | DOG TV |
+| 09 | 14/01/2027 | quarto a noite, lua, cama do cachorro | ... Dog Sleep Music ... | DEEP SLEEP |
+| 10 | 16/01/2027 | banco de tras do carro, chuva no vidro | ... Car Rides ... | CAR RIDE |
+Fogos e trovoes: so na imagem, suaves e distantes, sem clarao forte nem piscar. No som, NUNCA fogos nem trovao: assustam o cachorro.
+
+## Som
+5 musicas novas por video (create_songs, instrumental, 300000 ms, variations 1, uma chamada por musica): piano feltro, violao de nylon, cordas graves, reggae bem lento, ambient quente. Variar instrumento, tom e andamento (48 a 70 BPM). Sempre pedir: volume constante, sem percussao forte, sem sinos, sem agudos, sem sustos, comeco e fim suaves. Nunca nome de artista ou de musica no pedido.
+Mais 5 do acervo, dos videos anteriores, no campo "extras" (ex.: "01/3").
+Fundo: sons/chuva-janela.opus (campo "fundo"). Se a cena nao tiver chuva, usar o fundo so se combinar; para outro som, gravacao com licenca comercial e credito na descricao.
+Tratar com ferramentas/musicas.sh NN. Conferir: perto de -23 LUFS e pico abaixo de -6 dBFS.
+
+## Imagem e animacao
+1. Gerar em 16:9 e baixar (o site ai-thumbnails.s3.amazonaws.com esta liberado). Olhar: patas, focinho, olhos, sem texto. Se sair ruim, no maximo mais 1 tentativa.
+2. Copiar cenas/01 para cenas/NN, trocar cena.jpg (2560x1440) e mask.png (R, G, B = regioes que se mexem) e adaptar o shader de m.js: respiracao do corpo (6 por laco), brilho do radio, luz e o que a cena pedir. Tudo com periodo que fecha em 24 s. Camera parada.
+3. Em pe: cenas/01-tiktok/m.js mostra o recorte vertical (1080x1920) da mesma cena.
+4. Renderizar: na pasta da cena, `npm i three`, `python3 -m http.server 8123` e `node f.mjs 24 saida.mp4` (uns 9 minutos cada; rodar em segundo plano). Testar 2 ou 3 quadros antes.
+5. ferramentas/videos.sh NN deitado.mp4 em_pe.mp4 e ferramentas/capa.py. Olhar a capa e quadros do comeco, meio e emenda.
+
+## Publicar
+videos/NN/video.json como o de 01 (titulo ate 100 caracteres, com "12 Hours" no comeco; tags ate 480 caracteres no total), sem "id".
+- YouTube: publicar.txt com `NN AAAA-MM-DDT08:00`, push na main, esperar terminar e ler no log ENVIADO e ESTREIA. Gravar o "id" no video.json.
+- TikTok: tiktok.txt com `NN`, push, esperar PRONTO; depois create_post no Zernio com a URL da release, scheduledFor igual a estreia, externalId good-boy-lullaby-NN e as mesmas platformOptions do post good-boy-lullaby-01 (publico, comentarios ligados, dueto e costura desligados, videoMadeWithAi true).
+- Um push por vez. Nunca repetir um envio com resultado incerto: conferir antes com `ver ID`.
