@@ -48,3 +48,6 @@ videos/NN/video.json como o de 01 (titulo ate 100 caracteres, com "12 Hours" no 
 - YouTube: publicar.txt com `NN AAAA-MM-DDT08:00`, push na main, esperar terminar e ler no log ENVIADO e ESTREIA. Gravar o "id" no video.json.
 - TikTok: tiktok.txt com `NN`, push, esperar PRONTO; depois create_post no Zernio com a URL da release, scheduledFor igual a estreia, externalId good-boy-lullaby-NN e as mesmas platformOptions do post good-boy-lullaby-01 (publico, comentarios ligados, dueto e costura desligados, videoMadeWithAi true).
 - Um push por vez. Nunca repetir um envio com resultado incerto: conferir antes com `ver ID`.
+
+## Link de inscricao (29/12/2026)
+O publicar.py ja poe o link de inscricao na 1a linha da descricao dos videos longos (inscricao.py). Nao escrever o link no video.json. O botao sobre os videos vale para o canal todo.
