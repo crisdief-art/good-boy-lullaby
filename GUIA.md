@@ -3,7 +3,7 @@
 Canal: @goodboylullaby (YouTube) e @good.boy.lullaby (TikTok, Zernio accountId 6b3366673e98e4a86e93b0e0). Musica calma para cachorros sozinhos em casa. Publico: Estados Unidos, Reino Unido, Canada e Australia. Tudo que e publicado e em ingles.
 
 ## Regras do dono (King Bale)
-- Nunca Suno. Musica so no ElevenMusic (plano gratis: 5 downloads por dia, voltam as 21h; o canal The 13th Die usa a mesma conta).
+- Nunca Suno. Musica so no ElevenMusic (plano Pro, assinado pelo dono, confirmado em 30/12/2026: 1001 creditos por mes, sem limite de downloads; o canal The 13th Die usa a mesma conta. Continuar com 5 musicas por video ate ele pedir mais; nunca comprar nada).
 - Imagem: 1 por video longo, no vidIQ, 12 creditos (sem escolher modelo). Nada de video pago.
 - Realismo alto, nada infantil. Cena animada em Three.js, nunca foto parada.
 - Nunca escrever que foi feito com IA; o selo oficial das plataformas fica ligado. "Made with ElevenMusic" e obrigatorio na descricao.
