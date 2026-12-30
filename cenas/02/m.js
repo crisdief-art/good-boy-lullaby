@@ -24,27 +24,25 @@ vec3 F(vec2 q,vec2 c,float s,float ini,float dur,float k){float a=fract(p-ini/L)
  return r;}
 void main(){
  vec2 q=vec2(v.x,1.-v.y);
- float z=.985;q=(q-vec2(.54,.60))*z+vec2(.54,.60);
+ float z=.985;q=(q-vec2(.60,.50))*z+vec2(.60,.50);
  // respiracao: 6 por laco (uma a cada 4 s), sobe rapido e desce devagar
  float u=fract(p*6.);float br=u<.42?smoothstep(0.,.42,u):1.-smoothstep(.42,1.,u);
  vec3 k=K(q);
- float cab=exp(-pow((q.x-.53)/.075,2.)-pow((q.y-.60)/.10,2.));
- q.y+=k.b*.0072*br*smoothstep(.70,.40,q.y)+cab*.0011*br;q.x+=k.b*.0022*br*(q.x-.42)*4.;
+ float cab=exp(-pow((q.x-.56)/.08,2.)-pow((q.y-.55)/.12,2.));
+ q.y+=k.b*.0072*br*smoothstep(.70,.40,q.y)+cab*.0011*br;q.x+=k.b*.0022*br*(q.x-.35)*4.;
  k=K(q);
  // cortina: balanco minimo
- q.x+=k.r*.0009*(w(2.,q.y*3.)+.5*w(3.,q.x*30.));
+ q.x+=k.g*.0016*(w(2.,q.y*3.)+.5*w(3.,q.x*30.))*(.5+q.y);
  vec3 c=I(q);
- // fogos atras do tecido (a trama da cortina filtra a luz)
- float lu=dot(c,vec3(.3,.6,.1));float tr=k.r*mix(.75,1.15,smoothstep(.10,.40,lu))*smoothstep(.40,.27,q.y);
- vec3 f=F(q,vec2(.466,.115),.080,.5,6.,0.)+F(q,vec2(.640,.130),.092,4.2,6.5,1.)+F(q,vec2(.758,.170),.066,8.4,6.,2.)+F(q,vec2(.452,.165),.062,11.6,6.,1.)+F(q,vec2(.655,.095),.076,15.,6.5,0.)+F(q,vec2(.480,.100),.070,18.6,5.5,2.)+F(q,vec2(.622,.185),.056,21.,5.5,0.);
- c+=f*tr;
- // luzes da arvore e do cordao, cada uma no seu ritmo
- float id=floor(q.x*70.)+floor(q.y*40.)*7.;c*=1.+k.g*.20*w(2.+floor(h1(id)*4.),h1(id+9.)*6.28);
+ // fogos longe, atras do vidro
+ vec3 f=F(q,vec2(.632,.215),.100,.5,6.,0.)+F(q,vec2(.470,.225),.074,4.2,6.5,1.)+F(q,vec2(.668,.245),.066,8.4,6.,2.)+F(q,vec2(.598,.235),.072,11.6,6.,1.)+F(q,vec2(.464,.210),.066,15.,6.5,0.)+F(q,vec2(.640,.225),.084,18.6,5.5,2.)+F(q,vec2(.602,.255),.056,21.,5.5,0.);
+ c+=f*k.r*.95*smoothstep(.40,.30,q.y);
+ // luzes da cidade
+ vec2 az=vec2(1.7778,1.);c*=1.+.35*w(3.,0.)*exp(-length((q-vec2(.468,.363))*az)*90.)+.30*w(2.,2.)*exp(-length((q-vec2(.634,.350))*az)*90.)+.35*w(4.,4.)*exp(-length((q-vec2(.6635,.344))*az)*90.);
  // abajur, vela e mostrador do radio
- vec2 as=vec2(1.7778,1.);float vl=.6*w(19.,.4)+.4*w(43.,2.);
- float dv=length((q-vec2(.913,.480))*as);c+=vec3(1.,.55,.18)*(.05+.028*vl)*exp(-dv*20.);
- float dl=length((q-vec2(.168,.215))*as);c*=1.+.022*(w(2.,1.)+.5*w(5.,0.))*exp(-dl*3.);
- float dr=length((q-vec2(.728,.562))*as*vec2(.62,1.));c+=vec3(1.,.62,.16)*(.045+.030*w(3.,0.))*exp(-dr*11.);
+ vec2 as=vec2(1.7778,1.);
+ float dl=length((q-vec2(.032,.225))*as);c*=1.+.028*(w(2.,1.)+.5*w(5.,0.))*exp(-dl*3.);
+ float dr=length((q-vec2(.872,.508))*as*vec2(.62,1.));c+=vec3(1.,.62,.16)*(.045+.030*w(3.,0.))*exp(-dr*11.);
  float gr=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;c+=gr*.008;
  c=pow(max(c,0.),vec3(.93));
  gl_FragColor=vec4(c,1.);}`});

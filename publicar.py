@@ -3,6 +3,7 @@
 'NN privado'    = monta videos/NN e envia como PRIVADO (so o dono ve)
 'NN publico ID' = torna publico um video deste canal ja enviado
 'NN publico-quando-pronto ID' = espera o YouTube terminar de processar (ate 5 h) e torna publico
+'NN retirar ID' = cancela a estreia: o video ID fica PRIVADO, sem data, fora da playlist (nao apaga)
 'ver ID'        = mostra a situacao do video
 TRAVA: para tudo se a chave abrir outro canal."""
 import os, time
@@ -50,6 +51,16 @@ def main():
         yt.videos().update(part="status", body={"id": o[2], "status": s}).execute(); ver(yt, canal, o[2])
         try: playlist(yt, o[2])
         except Exception as x: print("Playlist:", x)
+        return
+    if modo == "retirar":
+        import json
+        v = ver(yt, canal, o[2])
+        if v["status"]["privacyStatus"] != "private" or json.load(open(f"videos/{nn}/video.json")).get("id") in (None, o[2]): raise SystemExit("So retiro video ainda privado que ja tem substituto. Nada foi feito.")
+        s = {k: v["status"][k] for k in ("license", "embeddable", "publicStatsViewable", "containsSyntheticMedia") if k in v["status"]}
+        yt.videos().update(part="status", body={"id": o[2], "status": {**s, "privacyStatus": "private", "selfDeclaredMadeForKids": False}}).execute()
+        print("RETIRADO:", ver(yt, canal, o[2])["status"].get("publishAt", "sem estreia"))
+        for p in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []):
+            for i in yt.playlistItems().list(part="id", playlistId=p["id"], videoId=o[2]).execute().get("items", []): yt.playlistItems().delete(id=i["id"]).execute(); print("Fora da playlist")
         return
     import datetime as dt, json
     estreia = None
