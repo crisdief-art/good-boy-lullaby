@@ -57,8 +57,12 @@ def main():
         v = ver(yt, canal, o[2])
         if v["status"]["privacyStatus"] != "private" or json.load(open(f"videos/{nn}/video.json")).get("id") in (None, o[2]): raise SystemExit("So retiro video ainda privado que ja tem substituto. Nada foi feito.")
         s = {k: v["status"][k] for k in ("license", "embeddable", "publicStatsViewable", "containsSyntheticMedia") if k in v["status"]}
-        yt.videos().update(part="status", body={"id": o[2], "status": {**s, "privacyStatus": "private", "selfDeclaredMadeForKids": False}}).execute()
-        print("RETIRADO:", ver(yt, canal, o[2])["status"].get("publishAt", "sem estreia"))
+        ler = lambda: ver(yt, canal, o[2])["status"]
+        por = lambda **k: (yt.videos().update(part="status", body={"id": o[2], "status": {**s, "selfDeclaredMadeForKids": False, **k}}).execute(), time.sleep(15))
+        if ler().get("publishAt"): por(privacyStatus="private", publishAt=None)
+        if ler().get("publishAt"): por(privacyStatus="unlisted"); por(privacyStatus="private")   # nao listado por segundos: limpa a data
+        f = ler(); print("RETIRADO:", f["privacyStatus"], f.get("publishAt", "sem estreia"))
+        if f.get("publishAt") or f["privacyStatus"] != "private": raise SystemExit("A data NAO saiu.")
         for p in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []):
             for i in yt.playlistItems().list(part="id", playlistId=p["id"], videoId=o[2]).execute().get("items", []): yt.playlistItems().delete(id=i["id"]).execute(); print("Fora da playlist")
         return
