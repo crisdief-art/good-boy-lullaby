@@ -3,7 +3,7 @@
 Canal: @goodboylullaby (YouTube) e @good.boy.lullaby (TikTok, Zernio accountId 6b3366673e98e4a86e93b0e0). Musica calma para cachorros sozinhos em casa. Publico: Estados Unidos, Reino Unido, Canada e Australia. Tudo que e publicado e em ingles.
 
 ## Regras do dono (King Bale)
-- Nunca Suno. Musica so no ElevenMusic (plano Pro, assinado pelo dono, confirmado em 30/12/2026: 1001 creditos por mes, sem limite de downloads; o canal The 13th Die usa a mesma conta. Continuar com 5 musicas por video ate ele pedir mais; nunca comprar nada).
+- Nunca Suno. Musica so no ElevenMusic (plano Pro, assinado pelo dono, confirmado em 30/12/2026: 1001 creditos por mes, sem limite de downloads; o canal The 13th Die usa a mesma conta. 10 musicas novas por video desde 02/01/2027, aprovado por ele; nunca comprar nada).
 - Imagem: 1 por video longo, no vidIQ, 12 creditos (sem escolher modelo). Nada de video pago.
 - Realismo alto, nada infantil. Cena animada em Three.js, nunca foto parada.
 - Nunca escrever que foi feito com IA; o selo oficial das plataformas fica ligado. "Made with ElevenMusic" e obrigatorio na descricao.
@@ -42,8 +42,8 @@ G. Depois de enviar: `ver ID` (duracao perto de 12 h quando o processamento acab
 Na mensagem final, uma linha com o resultado da analise.
 
 ## Som
-5 musicas novas por video (create_songs, instrumental, 300000 ms, variations 1, uma chamada por musica): piano feltro, violao de nylon, cordas graves, reggae bem lento, ambient quente. Variar instrumento, tom e andamento (48 a 70 BPM). Sempre pedir: volume constante, sem percussao forte, sem sinos, sem agudos, sem sustos, comeco e fim suaves. Nunca nome de artista ou de musica no pedido.
-Mais 5 do acervo, dos videos anteriores, no campo "extras" (ex.: "01/3").
+10 musicas novas por video, a partir do 03 (create_songs, instrumental, 300000 ms, variations 1, uma chamada por musica): piano feltro, violao de nylon, cordas graves, reggae bem lento, ambient quente. Variar instrumento, tom e andamento (48 a 70 BPM). Sempre pedir: volume constante, sem percussao forte, sem sinos, sem agudos, sem sustos, comeco e fim suaves. Nunca nome de artista ou de musica no pedido.
+No video.json, "musicas": 10 e sem "extras". So se faltar alguma, completar ate 10 com o acervo no campo "extras" (ex.: "01/3"). As 10 bem diferentes entre si: 2 de cada estilo, com tom e andamento diferentes.
 Fundo: sons/chuva-janela.opus (campo "fundo"). Se a cena nao tiver chuva, usar o fundo so se combinar; para outro som, gravacao com licenca comercial e credito na descricao.
 Tratar com ferramentas/musicas.sh NN. Conferir: perto de -23 LUFS e pico abaixo de -6 dBFS.
 
