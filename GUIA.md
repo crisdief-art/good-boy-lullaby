@@ -30,6 +30,17 @@ O radio antigo com mostrador ambar aparece em toda cena: e a marca do canal. Cac
 | 10 | 16/01/2027 | banco de tras do carro, chuva no vidro | ... Car Rides ... | CAR RIDE |
 Fogos e trovoes: so na imagem, suaves e distantes, sem clarao forte nem piscar. No som, NUNCA fogos nem trovao: assustam o cachorro.
 
+## Analise obrigatoria em todo video (pedido do King Bale, 30/12/2026)
+Nenhum video e agendado sem passar por isto. Se um item falhar, corrigir antes; se nao der, avisar no comeco da mensagem.
+A. Antes de gerar a imagem: abrir as capas dos ultimos 3 videos. Mesmo golden e mesmo radio sempre, mas mudar o lugar, a luz E a posicao do cachorro (de lado, de costas, sentado, cabeca na almofada, olhando a janela...). Pedir a posicao nova com clareza, porque a referencia puxa para a pose antiga (os videos 01 e 02 sairam quase iguais).
+B. Imagem: patas, focinho, olhos, orelhas, radio inteiro, sem texto estranho; cena combina com o titulo.
+C. Movimento: quadros do comeco, meio e fim, deitado e em pe; nada parado que deveria se mexer, sem clarao, emenda sem salto, titulo legivel e sem nada importante atras.
+D. Capa: lado a lado com as 3 ultimas; se parecer o mesmo video, refazer (outro recorte, luz ou frase). Texto legivel em tamanho de celular.
+E. Som: -23 LUFS, pico abaixo de -6 dBFS, sem trecho mudo nem salto de volume. Nao da para ouvir: dizer isso.
+F. Texto: titulo, descricao e tags sem erro, sem promessa falsa, creditos presentes; titulo diferente dos anteriores.
+G. Depois de enviar: `ver ID` (duracao perto de 12 h quando o processamento acabar), horario certo nos dois lugares, TikTok com o arquivo certo.
+Na mensagem final, uma linha com o resultado da analise.
+
 ## Som
 5 musicas novas por video (create_songs, instrumental, 300000 ms, variations 1, uma chamada por musica): piano feltro, violao de nylon, cordas graves, reggae bem lento, ambient quente. Variar instrumento, tom e andamento (48 a 70 BPM). Sempre pedir: volume constante, sem percussao forte, sem sinos, sem agudos, sem sustos, comeco e fim suaves. Nunca nome de artista ou de musica no pedido.
 Mais 5 do acervo, dos videos anteriores, no campo "extras" (ex.: "01/3").
