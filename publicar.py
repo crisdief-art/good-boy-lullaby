@@ -21,7 +21,7 @@ def entrar():
 def ver(yt, canal, vid):
     i = yt.videos().list(part="snippet,status,contentDetails,processingDetails", id=vid).execute().get("items", [])
     if not i or i[0]["snippet"]["channelId"] != canal["id"]: raise SystemExit("Video nao encontrado neste canal.")
-    v = i[0]; print("VIDEO", vid, "|", v["status"]["privacyStatus"], v["status"]["uploadStatus"], "|", v["contentDetails"].get("duration"), "|", v.get("processingDetails", {}).get("processingStatus"), "|", v["snippet"]["title"]); return v
+    v = i[0]; print("VIDEO", vid, "|", v["status"]["privacyStatus"], v["status"]["uploadStatus"], "|", v["contentDetails"].get("duration"), "|", v.get("processingDetails", {}).get("processingStatus"), "| estreia:", v["status"].get("publishAt", "nenhuma"), "|", v["snippet"]["title"]); return v
 
 def playlist(yt, vid):
     nome = "Music for Dogs Home Alone 🐶 12 Hours"

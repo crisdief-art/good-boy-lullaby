@@ -58,6 +58,7 @@ Tratar com ferramentas/musicas.sh NN. Conferir: perto de -23 LUFS e pico abaixo 
 videos/NN/video.json como o de 01 (titulo ate 100 caracteres, com "12 Hours" no comeco; tags ate 480 caracteres no total), sem "id".
 - YouTube: publicar.txt com `NN AAAA-MM-DDT08:00`, push na main, esperar terminar e ler no log ENVIADO e ESTREIA. Gravar o "id" no video.json.
 - TikTok: tiktok.txt com `NN`, push, esperar PRONTO; depois create_post no Zernio com a URL da release, scheduledFor igual a estreia, externalId good-boy-lullaby-NN e as mesmas platformOptions do post good-boy-lullaby-01 (publico, comentarios ligados, dueto e costura desligados, videoMadeWithAi true).
+- Trocar um video ja agendado: tirar o id do video.json, enviar o novo e, com o id novo gravado, publicar.txt com `NN retirar IDANTIGO` (fica privado, sem data, sem apagar). No TikTok, updatePost no Zernio com a URL nova (?v=2).
 - Um push por vez. Nunca repetir um envio com resultado incerto: conferir antes com `ver ID`.
 
 ## Link de inscricao (29/12/2026)
