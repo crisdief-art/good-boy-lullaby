@@ -30,6 +30,13 @@ O radio antigo com mostrador ambar aparece em toda cena: e a marca do canal. Cac
 | 10 | 16/01/2027 | banco de tras do carro, chuva no vidro | ... Car Rides ... | CAR RIDE |
 Fogos e trovoes: so na imagem, suaves e distantes, sem clarao forte nem piscar. No som, NUNCA fogos nem trovao: assustam o cachorro.
 
+## Variacao (pedido do King Bale, 01/01/2027: "Importante termos variacoes")
+Cada video tem que ser diferente dos 3 anteriores. O cachorro e o radio continuam os mesmos; o resto muda:
+- Fundo: nunca o mesmo som de fundo em dois videos seguidos (01 e 02 chuva, 03 brisa). Sempre combinar com a cena, sem custo e sem sustos; a descricao diz o som certo. Para som novo, gravacao com licenca comercial ou feito no computador, desde que natural. Sem opcao boa: so musica, sem trecho mudo.
+- Imagem: lugar, luz, cores, posicao do cachorro e angulo da camera.
+- Musicas: pedidos novos (instrumentos, tom, andamento), nao copiar os do video anterior.
+- Capa e textos: frase, lado do texto, abertura da descricao e pergunta final.
+
 ## Analise obrigatoria em todo video (pedido do King Bale, 30/12/2026)
 Nenhum video e agendado sem passar por isto. Se um item falhar, corrigir antes; se nao der, avisar no comeco da mensagem.
 A. Antes de gerar a imagem: abrir as capas dos ultimos 3 videos. Mesmo golden e mesmo radio sempre, mas mudar o lugar, a luz E a posicao do cachorro (de lado, de costas, sentado, cabeca na almofada, olhando a janela...). Pedir a posicao nova com clareza, porque a referencia puxa para a pose antiga (os videos 01 e 02 sairam quase iguais).
