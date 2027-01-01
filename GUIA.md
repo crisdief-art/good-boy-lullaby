@@ -20,7 +20,7 @@ O radio antigo com mostrador ambar aparece em toda cena: e a marca do canal. Cac
 |---|---|---|---|---|
 | 01 | 29/12/2026 | sala, lareira e chuva | (feito) | HOME ALONE |
 | 02 | 31/12/2026 | quarto aconchegante, cobertor, fogos suaves e distantes atras da cortina | 12 Hours of Calming Music for Dogs During Fireworks 🎆 ... | FIREWORKS? |
-| 03 | 02/01/2027 | varanda americana de manha, sol, folhas mexendo (Dog TV) | 12 Hours of Dog TV & Calming Music for Dogs Home Alone 🐶 ... | DOG TV |
+| 03 | 02/01/2027 | varanda americana de manha, sol, folhas mexendo (Dog TV); cachorro SENTADO de perfil, olhos fechados, radio no banquinho | (feito) | DOG TV |
 | 04 | 04/01/2027 | sofa ao lado da janela, luz da tarde, volta ao trabalho | 12 Hours of Music for Dogs While You're at Work ... | AT WORK? |
 | 05 | 06/01/2027 | cabana de madeira, neve la fora, fogao a lenha | ... Snowy Cabin ... | SNOW DAY |
 | 06 | 08/01/2027 | jardim florido, borboletas, sombra de arvore (Dog TV) | ... Dog TV ... Garden | DOG TV |
@@ -45,12 +45,13 @@ Na mensagem final, uma linha com o resultado da analise.
 10 musicas novas por video, a partir do 03 (create_songs, instrumental, 300000 ms, variations 1, uma chamada por musica): piano feltro, violao de nylon, cordas graves, reggae bem lento, ambient quente. Variar instrumento, tom e andamento (48 a 70 BPM). Sempre pedir: volume constante, sem percussao forte, sem sinos, sem agudos, sem sustos, comeco e fim suaves. Nunca nome de artista ou de musica no pedido.
 No video.json, "musicas": 10 e sem "extras". So se faltar alguma, completar ate 10 com o acervo no campo "extras" (ex.: "01/3"). As 10 bem diferentes entre si: 2 de cada estilo, com tom e andamento diferentes.
 Fundo: sons/chuva-janela.opus (campo "fundo"). Se a cena nao tiver chuva, usar o fundo so se combinar; para outro som, gravacao com licenca comercial e credito na descricao.
-Tratar com ferramentas/musicas.sh NN. Conferir: perto de -23 LUFS e pico abaixo de -6 dBFS.
+Tratar com ferramentas/musicas.sh NN. Depois, uma vez so: ferramentas/suavizar.py NN (tira pausas mudas e amacia entradas bruscas). Cena sem chuva: "fundo": "brisa" (sopro bem baixo, feito no computador). Conferir: perto de -23 LUFS e pico abaixo de -6 dBFS.
 
 ## Imagem e animacao
 1. Gerar em 16:9 e baixar (o site ai-thumbnails.s3.amazonaws.com esta liberado). Olhar: patas, focinho, olhos, sem texto. Se sair ruim, no maximo mais 1 tentativa.
 2. Copiar cenas/01 para cenas/NN, trocar cena.jpg (2560x1440) e mask.png (R, G, B = regioes que se mexem) e adaptar o shader de m.js: respiracao do corpo (6 por laco), brilho do radio, luz e o que a cena pedir. Tudo com periodo que fecha em 24 s. Camera parada.
-3. Em pe: cenas/01-tiktok/m.js mostra o recorte vertical (1080x1920) da mesma cena.
+3. Cena de dia, com folhas e sol: partir de cenas/03 (preparar.py faz as mascaras e topo.jpg, a copa acima da foto na versao em pe; sem isso o cachorro aparece espelhado de cabeca para baixo). Titulo em cima do cachorro: por titulo-deitado.png / titulo-em-pe.png na pasta da cena. Muita folha: VB=3000 em videos.sh.
+   Em pe: cenas/01-tiktok/m.js mostra o recorte vertical (1080x1920) da mesma cena.
 4. Renderizar: na pasta da cena, `npm i three`, `python3 -m http.server 8123` e `node f.mjs 24 saida.mp4` (uns 9 minutos cada; rodar em segundo plano). Testar 2 ou 3 quadros antes.
 5. ferramentas/videos.sh NN deitado.mp4 em_pe.mp4 e ferramentas/capa.py. Olhar a capa e quadros do comeco, meio e emenda.
 
